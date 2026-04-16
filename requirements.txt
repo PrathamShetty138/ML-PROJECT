@@ -1,0 +1,9 @@
+flask
+flask-cors
+scikit-learn
+imbalanced-learn
+xgboost
+pandas
+numpy
+scipy
+joblib

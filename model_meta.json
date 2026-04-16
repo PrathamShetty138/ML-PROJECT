@@ -1,0 +1,58 @@
+{
+  "feature_names": [
+    "Age",
+    "Gender",
+    "Air Pollution",
+    "Alcohol use",
+    "Dust Allergy",
+    "OccuPational Hazards",
+    "Genetic Risk",
+    "chronic Lung Disease",
+    "Balanced Diet",
+    "Obesity",
+    "Smoking",
+    "Passive Smoker",
+    "Chest Pain",
+    "Coughing of Blood",
+    "Fatigue",
+    "Weight Loss",
+    "Shortness of Breath",
+    "Wheezing",
+    "Swallowing Difficulty",
+    "Clubbing of Finger Nails",
+    "Frequent Cold",
+    "Dry Cough",
+    "Snoring"
+  ],
+  "dropped_cols": [
+    "Smoking.1",
+    "Swallowing Difficulty.1"
+  ],
+  "label_map": {
+    "0": "Low",
+    "1": "Medium",
+    "2": "High"
+  },
+  "accuracies": {
+    "Random Forest": 1.0,
+    "Logistic Regression": 1.0,
+    "AdaBoost": 0.895,
+    "KNN": 1.0,
+    "Decision Tree": 1.0,
+    "SVM": 1.0,
+    "Naive Bayes": 0.9041,
+    "Gradient Boosting": 1.0,
+    "XGBoost": 1.0
+  },
+  "model_files": {
+    "Random Forest": "random_forest.pkl",
+    "Logistic Regression": "logistic_regression.pkl",
+    "AdaBoost": "adaboost.pkl",
+    "KNN": "knn.pkl",
+    "Decision Tree": "decision_tree.pkl",
+    "SVM": "svm.pkl",
+    "Naive Bayes": "naive_bayes.pkl",
+    "Gradient Boosting": "gradient_boosting.pkl",
+    "XGBoost": "xgboost.pkl"
+  }
+}

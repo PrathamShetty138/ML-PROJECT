@@ -1,0 +1,249 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lung Cancer Risk Predictor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Sticky Nav -->
+  <nav class="topnav">
+    <div class="topnav-brand">
+      <span class="logo-sm">&#x1FAC1;</span>
+      <span>Lung Cancer <span class="accent">Risk Predictor</span></span>
+    </div>
+    <div class="topnav-actions">
+      <button class="btn-nav" onclick="toggleHistory()">&#x1F4CB;&nbsp; History</button>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- Page heading -->
+    <div class="page-header">
+      <h1>Lung Cancer <span>Risk Assessment</span></h1>
+      <p>Fill in the patient details below and select a model to get a prediction</p>
+    </div>
+
+    <!-- History Panel -->
+    <div id="historyPanel" class="history-panel hidden">
+      <div class="card">
+        <div class="history-toolbar">
+          <h2>Prediction History</h2>
+          <button class="btn-clear" onclick="clearHistory()">Clear All</button>
+        </div>
+        <div class="history-grid" id="historyList">
+          <p class="no-history">No records yet.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form id="predictionForm">
+
+      <!-- Patient Info -->
+      <div class="card">
+        <div class="section-header">
+          <div class="section-icon">&#x1F464;</div>
+          <h2>Patient Information</h2>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="patientName">Patient Name</label>
+            <input type="text" id="patientName" placeholder="Enter full name" required />
+          </div>
+          <div class="grid-2" style="gap:14px;">
+            <div class="field">
+              <label for="age">Age</label>
+              <input type="number" id="age" min="1" max="120" placeholder="e.g. 45" required />
+            </div>
+            <div class="field">
+              <label for="gender">Gender</label>
+              <select id="gender" required>
+                <option value="">Select</option>
+                <option value="1">Male</option>
+                <option value="0">Female</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Environmental & Lifestyle -->
+      <div class="card">
+        <div class="section-header">
+          <div class="section-icon">&#x1F30D;</div>
+          <h2>Environmental &amp; Lifestyle Factors</h2>
+        </div>
+        <p class="hint">Rate each factor from 1 (very low) to 8 (very high)</p>
+        <div class="slider-grid">
+          <div class="slider-row">
+            <label for="airPollution">Air Pollution</label>
+            <input type="range" id="airPollution" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="alcoholUse">Alcohol Use</label>
+            <input type="range" id="alcoholUse" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="dustAllergy">Dust Allergy</label>
+            <input type="range" id="dustAllergy" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="occupationalHazards">Occupational Hazards</label>
+            <input type="range" id="occupationalHazards" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="geneticRisk">Genetic Risk</label>
+            <input type="range" id="geneticRisk" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="obesity">Obesity</label>
+            <input type="range" id="obesity" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="smoking">Smoking</label>
+            <input type="range" id="smoking" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="passiveSmoker">Passive Smoker</label>
+            <input type="range" id="passiveSmoker" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="balancedDiet">Balanced Diet</label>
+            <input type="range" id="balancedDiet" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="chronicLungDisease">Chronic Lung Disease</label>
+            <input type="range" id="chronicLungDisease" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Symptoms -->
+      <div class="card">
+        <div class="section-header">
+          <div class="section-icon">&#x1FA7A;</div>
+          <h2>Symptoms</h2>
+        </div>
+        <p class="hint">Rate severity from 1 (none) to 8 (severe)</p>
+        <div class="slider-grid">
+          <div class="slider-row">
+            <label for="chestPain">Chest Pain</label>
+            <input type="range" id="chestPain" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="coughingBlood">Coughing of Blood</label>
+            <input type="range" id="coughingBlood" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="fatigue">Fatigue</label>
+            <input type="range" id="fatigue" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="weightLoss">Weight Loss</label>
+            <input type="range" id="weightLoss" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="shortnessBreath">Shortness of Breath</label>
+            <input type="range" id="shortnessBreath" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="wheezing">Wheezing</label>
+            <input type="range" id="wheezing" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="swallowingDifficulty">Swallowing Difficulty</label>
+            <input type="range" id="swallowingDifficulty" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="clubbingFingerNails">Clubbing of Finger Nails</label>
+            <input type="range" id="clubbingFingerNails" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="frequentCold">Frequent Cold</label>
+            <input type="range" id="frequentCold" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="dryCough">Dry Cough</label>
+            <input type="range" id="dryCough" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+          <div class="slider-row">
+            <label for="snoring">Snoring</label>
+            <input type="range" id="snoring" min="1" max="8" value="1" oninput="updateVal(this)" />
+            <span class="range-badge">1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model -->
+      <div class="card">
+        <div class="section-header">
+          <div class="section-icon">&#x1F916;</div>
+          <h2>Prediction Model</h2>
+        </div>
+        <div class="model-row">
+          <div class="field">
+            <label for="modelSelect">Algorithm</label>
+            <select id="modelSelect">
+              <option value="Random Forest">Random Forest</option>
+              <option value="XGBoost">XGBoost</option>
+              <option value="Gradient Boosting">Gradient Boosting</option>
+              <option value="Logistic Regression">Logistic Regression</option>
+              <option value="AdaBoost">AdaBoost</option>
+              <option value="KNN">KNN</option>
+              <option value="Decision Tree">Decision Tree</option>
+              <option value="SVM">SVM</option>
+              <option value="Naive Bayes">Naive Bayes</option>
+            </select>
+          </div>
+          <p class="model-acc" id="modelAccLabel">Loading...</p>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-predict">Run Prediction</button>
+    </form>
+
+    <!-- Result -->
+    <div id="result" class="result hidden">
+      <span class="result-icon" id="resultIcon"></span>
+      <h2 id="resultTitle"></h2>
+      <p class="result-desc" id="resultDesc"></p>
+      <div class="risk-bar-wrap">
+        <div class="risk-bar" id="riskBar"></div>
+      </div>
+      <div class="risk-meta" id="riskMeta"></div>
+      <div class="breakdown-wrap" id="breakdownWrap" style="display:none;">
+        <p class="breakdown-title">Probability Breakdown</p>
+        <div id="classBreakdown"></div>
+      </div>
+      <p class="disclaimer">This tool is for screening purposes only. Always consult a qualified medical professional for diagnosis.</p>
+      <button class="btn-reset" onclick="resetForm()">Check Another Patient</button>
+    </div>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

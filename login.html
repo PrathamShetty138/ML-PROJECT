@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lung Cancer Risk Predictor — Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-box">
+      <div class="auth-logo">🫁</div>
+      <h1>Lung Cancer <span>Risk Predictor</span></h1>
+      <p class="subtitle">Sign in to access the prediction tool</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabSignin" onclick="switchTab('signin')">Sign In</button>
+        <button class="auth-tab"        id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="signinForm" class="auth-form" onsubmit="handleSignIn(event)">
+        <div class="field">
+          <label for="siEmail">Email</label>
+          <input type="email" id="siEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="siPassword">Password</label>
+          <input type="password" id="siPassword" placeholder="Enter password" required />
+        </div>
+        <p class="auth-error hidden" id="siError"></p>
+        <button type="submit" class="btn-predict">Sign In</button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signupForm" class="auth-form hidden" onsubmit="handleSignUp(event)">
+        <div class="field">
+          <label for="suName">Full Name</label>
+          <input type="text" id="suName" placeholder="Dr. John Smith" required />
+        </div>
+        <div class="field">
+          <label for="suEmail">Email</label>
+          <input type="email" id="suEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="suPassword">Password</label>
+          <input type="password" id="suPassword" placeholder="Min 6 characters" required minlength="6" />
+        </div>
+        <p class="auth-error hidden" id="suError"></p>
+        <button type="submit" class="btn-predict">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Already logged in → go to app
+    if (localStorage.getItem('lc_user')) {
+      window.location.replace('index.html');
+    }
+
+    function switchTab(tab) {
+      document.getElementById('signinForm').classList.toggle('hidden', tab !== 'signin');
+      document.getElementById('signupForm').classList.toggle('hidden', tab !== 'signup');
+      document.getElementById('tabSignin').classList.toggle('active', tab === 'signin');
+      document.getElementById('tabSignup').classList.toggle('active', tab === 'signup');
+    }
+
+    function handleSignUp(e) {
+      e.preventDefault();
+      const name     = document.getElementById('suName').value.trim();
+      const email    = document.getElementById('suEmail').value.trim().toLowerCase();
+      const password = document.getElementById('suPassword').value;
+      const errEl    = document.getElementById('suError');
+
+      const users = JSON.parse(localStorage.getItem('lc_users') || '{}');
+      if (users[email]) {
+        errEl.textContent = 'An account with this email already exists.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      users[email] = { name, password };
+      localStorage.setItem('lc_users', JSON.stringify(users));
+      localStorage.setItem('lc_user', JSON.stringify({ name, email }));
+      window.location.replace('index.html');
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      const email    = document.getElementById('siEmail').value.trim().toLowerCase();
+      const password = document.getElementById('siPassword').value;
+      const errEl    = document.getElementById('siError');
+
+      const users = JSON.parse(localStorage.getItem('lc_users') || '{}');
+      if (!users[email] || users[email].password !== password) {
+        errEl.textContent = 'Invalid email or password.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      localStorage.setItem('lc_user', JSON.stringify({ name: users[email].name, email }));
+      window.location.replace('index.html');
+    }
+  </script>
+</body>
+</html>
